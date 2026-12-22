@@ -42,6 +42,17 @@ action:
                   'orange': 'orange',
                   'red': 'rouge'
                 } -%}
+                {%- set alerts = {
+                      'Vent violent': 'Vent violent',
+                      'Pluie-inondation': 'Pluie et inondation',
+                      'Orages': 'Orages',
+                      'Inondation': 'Inondation',
+                      'Neige-verglas': 'Neige et verglas',
+                      'Canicule': 'Canicule',
+                      'Grand-froid': 'Grand froid',
+                      'Avalanches': 'Avalanches',
+                      'Vagues-submersion': 'Vagues et submersion'
+                } -%}
                 {%- set ns = namespace(lines=[]) -%}
                 {%- for attr, label in alerts.items() -%}
                   {%- set status = state_attr(weather_alert_sensor, attr) -%}
